@@ -1,0 +1,5 @@
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { products as fallback, type Product } from './products';
+const db=()=>{const u=process.env.NEXT_PUBLIC_SUPABASE_URL,k=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;return u&&k?createSupabaseClient(u,k,{auth:{persistSession:false,autoRefreshToken:false}}):null};
+export async function getCatalogue():Promise<Product[]>{const sb=db();if(!sb)return fallback;try{const {data,error}=await sb.from('products_catalogue').select('slug,name,category,description,from,unit,accent,specs').eq('is_published',true).order('category').order('name');return error?fallback:(data||[]) as Product[]}catch{return fallback}}
+export async function getCatalogueProduct(slug:string):Promise<Product|undefined>{const sb=db();if(!sb)return fallback.find(p=>p.slug===slug);try{const {data,error}=await sb.from('products_catalogue').select('slug,name,category,description,from,unit,accent,specs').eq('slug',slug).eq('is_published',true).maybeSingle();if(error)return fallback.find(p=>p.slug===slug);return data as Product|undefined}catch{return fallback.find(p=>p.slug===slug)}}

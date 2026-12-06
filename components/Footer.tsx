@@ -1,0 +1,1 @@
+import Link from 'next/link'; export default function Footer(){return <footer className="footer"><div><div className="brand footer-brand">DIGITAL<span className="brand-light">HEROES</span></div><p>Print ideas into things people can hold.</p></div><div className="footer-right"><span>WEB-TO-PRINT PLATFORM · 2026</span><Link href="/login">Customer login ↗</Link></div></footer>}
